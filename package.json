@@ -1,0 +1,31 @@
+{
+  "name": "proconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProConnect — Professional Networking Platform",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:server": "cd server && npm run start:dev",
+    "db:generate": "cd server && npx prisma generate",
+    "db:migrate": "cd server && npx prisma migrate dev",
+    "db:seed": "cd server && npx prisma db seed",
+    "db:studio": "cd server && npx prisma studio",
+    "docker:up": "docker-compose -f infrastructure/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f infrastructure/docker-compose.yml down"
+  },
+  "workspaces": [
+    "apps/*",
+    "server",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "turbo": "^2.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
